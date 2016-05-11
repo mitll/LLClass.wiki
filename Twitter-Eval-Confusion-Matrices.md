@@ -1,0 +1,112 @@
+#### Twitter Results
+
+### Twitter : Evaluating language identification performance 
+
+From [Evaluating language identification performance](https://blog.twitter.com/2015/evaluating-language-identification-performance)
+
+#### Precision dataset
+
+Note that the precision_oriented dataset had 69000 tweets but we only could actually download 51567 tweets.
+
+##### Train/Test 85/15 split all labels, no text normalization, minimum 500 examples per label
+
+Labels with fewer than 500 examples were excluded.
+
+|Info|Value|
+|----|-----|
+|Train|44352|
+|Test|6654|
+|Labels(44)|ar,bn,ckb,de,el,en,es,fa,fr,gu,he,hi,hi-Latn,hy,id,it,ja,ka,km,kn,lo,ml,mr,my,ne,nl,pa,pl,ps,pt,ru,sd,si,sr,sv,ta,te,th,und,ur,vi,zh-CN,zh-TW|
+|Accuracy|0.85813046|
+|Confusion Matrix|2016-05-10 23:02:45.868 [INFO]     least accurate 5
+2016-05-10 23:02:45.868 [INFO]                        am         ar         bn        ckb         de         el         en         es         fa         fr         gu         he         hi    hi-Latn         hy         id         it         ja         ka         km         kn         lo         ml         mr         my         ne       \
+  nl         pa         pl         ps         pt         ru         sd         si         sr         sv         ta         te         th        und         ur         vi      zh-CN      zh-TW          N    class %
+2016-05-10 23:02:45.868 [INFO]             en          0          0          0          0          2          0        173          1          0          1          0          0          0          0          0          2          0          0          0          0          0          0          0          0          0          0       \
+   0          0          1          0          0          2          0          0          0          1          0          0          0        205          0          0          0          0        388   0.445876
+2016-05-10 23:02:45.868 [INFO]          zh-TW          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0       \
+   0          0          0          0          0          0          0          0          0          0          0          0          0         37          0          0          7         58        102   0.568627
+2016-05-10 23:02:45.868 [INFO]        hi-Latn          0          0          0          0          0          0          2          1          0          0          0          0          0         55          0          1          0          0          0          0          0          0          0          0          0          0       \
+   0          0          0          0          0          0          0          0          0          0          0          0          0         33          0          0          0          0         92   0.597826
+2016-05-10 23:02:45.868 [INFO]             id          0          0          0          0          0          0          1          0          0          0          0          0          0          0          0         61          0          0          0          0          0          0          0          0          0          0       \
+   0          0          0          0          0          0          0          0          0          0          0          0          0         36          0          0          0          0         98   0.622449
+2016-05-10 23:02:45.868 [INFO]          zh-CN          0          0          0          0          0          0          1          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0       \
+   0          0          0          0          0          0          0          0          0          0          0          0          0         23          0          0         62          5         91   0.681319|
+
+##### Train/Test 85/15 split all labels, no text normalization but skip the und label
+
+The und label marked undefined tweets which could match several languages.
+
+|Info|Value|
+|----|-----|
+|Train|34546|
+|Test|5183|
+|Labels(43)|ar,bn,ckb,de,el,en,es,fa,fr,gu,he,hi,hi-Latn,hy,id,it,ja,ka,km,kn,lo,ml,mr,my,ne,nl,pa,pl,ps,pt,ru,sd,si,sr,sv,ta,te,th,ur,vi,zh-CN,zh-TW|
+|Accuracy|0.949836|
+
+This model can be found in the release directory if you want to try it yourself.
+
+##### Train/Test 85/15 split all labels, with text normalization, minimum 500 examples per label
+
+Ran a python script to attempt to normalize tweet text to remove markup, hashtags, etc.
+
+|Info|Value|
+|----|-----|
+|Train|44080|
+|Test|6614|
+|Labels(44)|ar,bn,ckb,de,el,en,es,fa,fr,gu,he,hi,hi-Latn,hy,id,it,ja,ka,km,kn,lo,ml,mr,my,ne,nl,pa,pl,ps,pt,ru,sd,si,sr,sv,ta,te,th,und,ur,vi,zh-CN,zh-TW|
+|Accuracy|0.86815846|
+
+##### Train/Test 85/15 split all labels, with text normalization but skip the und label
+
+|Info|Value|
+|----|-----|
+|Train|34540|
+|Test|5183|
+|Labels(43)|ar,bn,ckb,de,el,en,es,fa,fr,gu,he,hi,hi-Latn,hy,id,it,ja,ka,km,kn,lo,ml,mr,my,ne,nl,pa,pl,ps,pt,ru,sd,si,sr,sv,ta,te,th,ur,vi,zh-CN,zh-TW|
+|Accuracy|0.95504534|
+
+#### Recall
+
+##### Train/Test 85/15 split all labels, no text normalization, minimum 500 examples per label
+
+Initial data had 72000 of 87585 tweets from recall_oriented.
+
+|Info|Value|
+|----|-----|
+|Train|71196|
+|Test|10682|
+|Labels (67)|am, ar, bg, bn, bo, bs, ca, ckb, cs, cy, da, de, dv, el, en, es, et, eu, fa, fi, fr, gu, he, hi, hi-Latn, hr, ht, hu, hy, id, is, it, ja, ka, km, kn, ko, lo, lv, ml, mr, my, ne, nl, no, pa, pl, ps, pt, ro, ru, sd, si, sk, sl, sr, sv, ta, te, th, tl, tr, uk, ur, vi, zh-CN, zh-TW|
+|Accuracy|0.9237971|
+
+See model in releases.
+
+##### Train/Test 85/15 split all labels, with text normalization, minimum 500 examples per label
+
+Initial data had 72000 of 87585 tweets from recall_oriented.
+
+|Info|Value|
+|----|-----|
+|Train|71187|
+|Test|10680|
+|Labels (67)|am, ar, bg, bn, bo, bs, ca, ckb, cs, cy, da, de, dv, el, en, es, et, eu, fa, fi, fr, gu, he, hi, hi-Latn, hr, ht, hu, hy, id, is, it, ja, ka, km, kn, ko, lo, lv, ml, mr, my, ne, nl, no, pa, pl, ps, pt, ro, ru, sd, si, sk, sl, sr, sv, ta, te, th, tl, tr, uk, ur, vi, zh-CN, zh-TW|
+|Accuracy|0.9238764|
+
+#### Uniform
+
+##### Train/Test 85/15 split all labels, no text normalization, minimum 500 examples per label
+
+|Info|Value|
+|----|-----|
+|Train|76442|
+|Test|11467|
+|Labels (13)|ar, en, es, fr, id, ja, ko, pt, ru, th, tl, tr, und|
+|Accuracy|0.9098282|
+
+##### Train/Test 85/15 split all labels, with text normalization, minimum 500 examples per label
+
+|Info|Value|
+|----|-----|
+|Train|74854|
+|Test|11228|
+|Labels (13)|ar, en, es, fr, id, ja, ko, pt, ru, th, tl, tr, und|
+|Accuracy|0.9291058|
